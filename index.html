@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess-Intelligence — Know your next opponent before the first move</title>
+    <meta
+      name="description"
+      content="The search engine for chess intelligence. Search millions of online chess games to discover openings, patterns and tendencies before you sit at the board."
+    />
+    <meta property="og:title" content="Chess-Intelligence — The search engine for chess intelligence" />
+    <meta
+      property="og:description"
+      content="Search millions of online chess games to discover openings, patterns and tendencies before you sit at the board."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============================ HEADER ============================ -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand">
+          <img src="assets/logo.png" alt="Chess-Intelligence" width="480" height="156" />
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#how">How It Works</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#signin">Sign In</a>
+        </nav>
+        <a href="#search" class="btn btn-dark cta-desktop">
+          Start Searching
+          <span class="icon" data-icon="arrow-right"></span>
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span class="icon" data-icon="menu"></span>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobileNav">
+        <nav class="mobile-nav-links" aria-label="Mobile">
+          <a href="#how">How It Works</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#signin">Sign In</a>
+          <a href="#search" class="btn btn-dark mobile-nav-cta">
+            Start Searching
+            <span class="icon" data-icon="arrow-right"></span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================ HERO ============================ -->
+      <section id="search" class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-bg-glow"></div>
+          <div class="hero-bg-dots"></div>
+          <div class="hero-bg-blob hero-bg-blob-forest"></div>
+          <div class="hero-bg-blob hero-bg-blob-gold"></div>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="pill">
+              <span class="icon icon-gold" data-icon="sparkles"></span>
+              The search engine for chess intelligence
+            </span>
+
+            <div class="hero-mascot-wrap">
+              <img
+                src="assets/mascot-hero.png"
+                alt="Chess-Intelligence detective knight mascot"
+                class="hero-mascot animate-float"
+                width="400"
+                height="400"
+              />
+            </div>
+
+            <h1 class="hero-title">
+              Know your next opponent
+              <span class="highlight-wrap">
+                <span class="highlight-text">before the first move</span>
+                <span class="highlight-bar"></span>
+              </span>
+            </h1>
+            <p class="hero-sub">
+              Search millions of online chess games to discover openings, patterns and
+              tendencies before you sit at the board.
+            </p>
+          </div>
+
+          <!-- Search Experience -->
+          <div class="search-shell">
+            <div class="search-card">
+              <div class="search-grid">
+                <!-- Player Search -->
+                <div class="search-panel">
+                  <div class="panel-label">
+                    <span class="icon" data-icon="id-card"></span>
+                    Player Search
+                  </div>
+                  <label class="search-input-wrap">
+                    <span class="icon search-icon" data-icon="search"></span>
+                    <input
+                      type="text"
+                      class="search-input"
+                      placeholder="Search Player Name or FIDE ID"
+                    />
+                    <button type="button" class="btn btn-gold search-submit">
+                      Search
+                      <span class="icon" data-icon="chevron-right"></span>
+                    </button>
+                  </label>
+
+                  <div>
+                    <p class="tiny-label">Try one of these</p>
+                    <div class="chips" id="playerChips">
+                      <button class="chip">Magnus Carlsen</button>
+                      <button class="chip">Hikaru Nakamura</button>
+                      <button class="chip">FIDE 1503014</button>
+                      <button class="chip">Ding Liren</button>
+                    </div>
+                  </div>
+
+                  <div class="tip-card">
+                    <img src="assets/mascot-peek.png" alt="" loading="lazy" width="140" height="140" />
+                    <p>
+                      <strong>Tip:</strong> Search any tournament, blitz or bullet
+                      player from Chess.com, Lichess &amp; FIDE.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="search-divider" aria-hidden="true">
+                  <span class="divider-line"></span>
+                  <span class="divider-chip">or</span>
+                </div>
+
+                <!-- Position Search -->
+                <div class="search-panel">
+                  <div class="panel-label">
+                    <span class="icon" data-icon="layout-grid"></span>
+                    Position Search
+                  </div>
+
+                  <div class="board-frame">
+                    <div class="board" id="chessboard" aria-label="Decorative chessboard"></div>
+                  </div>
+
+                  <div class="board-controls">
+                    <button class="board-btn">
+                      <span class="icon" data-icon="rotate-ccw"></span>Reset
+                    </button>
+                    <button class="board-btn">
+                      <span class="icon" data-icon="flip"></span>Flip
+                    </button>
+                    <button class="board-btn">
+                      <span class="icon" data-icon="undo"></span>Undo
+                    </button>
+                    <button class="btn btn-forest board-search">Search</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="search-footnote">
+              Trusted by scouts, coaches and 40,000+ competitive players.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== RESULT PREVIEW ======================== -->
+      <section class="section container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Live Preview</span>
+            <h2 class="section-title">Opponent Intelligence Report</h2>
+            <p class="section-sub">
+              A calm, Notion-inspired dossier of every game we could find — openings,
+              outcomes and downloadable PGN for offline study.
+            </p>
+          </div>
+          <div class="live-pill">
+            <span class="ping">
+              <span class="ping-dot"></span>
+              <span class="ping-ring"></span>
+            </span>
+            4,182 games indexed in the last hour
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="results-head">
+            <div class="col-players">Players</div>
+            <div class="col-opening">Opening</div>
+            <div class="col-date">Date</div>
+            <div class="col-result">Result</div>
+            <div class="col-preview">Preview</div>
+            <div class="col-pgn">PGN</div>
+          </div>
+          <ul class="results-list" id="resultsList"></ul>
+        </div>
+      </section>
+
+      <!-- ========================= HOW IT WORKS ========================= -->
+      <section id="how" class="section section-surface">
+        <div class="container">
+          <div class="center-copy">
+            <span class="eyebrow">How it works</span>
+            <h2 class="section-title">Three quiet steps to total preparation</h2>
+            <p class="section-sub">No spreadsheets. No hacky databases. Just search and study.</p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-tint tint-gold"></div>
+              <div class="step-head">
+                <span class="step-num">1</span>
+                <span class="step-label">Step 1</span>
+              </div>
+              <div class="step-img"><img src="assets/mascot-hero.png" alt="" loading="lazy" width="400" height="400" /></div>
+              <h3>Search</h3>
+              <p>Type a player name, FIDE ID or set up a position on the board.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-tint tint-forest"></div>
+              <div class="step-head">
+                <span class="step-num">2</span>
+                <span class="step-label">Step 2</span>
+              </div>
+              <div class="step-img"><img src="assets/mascot-walk.png" alt="" loading="lazy" width="340" height="340" /></div>
+              <h3>We Crawl</h3>
+              <p>Our crawlers pull matching games from public archives across the web.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-tint tint-indigo"></div>
+              <div class="step-head">
+                <span class="step-num">3</span>
+                <span class="step-label">Step 3</span>
+              </div>
+              <div class="step-img"><img src="assets/mascot-study.png" alt="" loading="lazy" width="600" height="600" /></div>
+              <h3>Study</h3>
+              <p>Receive a clean, organised dossier with openings, trends and PGNs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ FEATURES ============================ -->
+      <section id="about" class="section container">
+        <div class="center-copy">
+          <span class="eyebrow">Features</span>
+          <h2 class="section-title">Everything you need to prepare like a Grandmaster</h2>
+        </div>
+
+        <div class="features-grid" id="featuresGrid"></div>
+      </section>
+
+      <!-- ========================== TESTIMONIALS ========================== -->
+      <section class="section section-surface">
+        <div class="container">
+          <div class="center-copy">
+            <span class="eyebrow">Loved by players</span>
+            <h2 class="section-title">A quiet edge, everywhere in the world</h2>
+          </div>
+
+          <div class="testimonials-grid" id="testimonialsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============================== CTA ============================== -->
+      <section class="section container">
+        <div class="cta">
+          <div class="cta-blob cta-blob-gold"></div>
+          <div class="cta-blob cta-blob-forest"></div>
+
+          <div class="cta-inner">
+            <div class="cta-copy">
+              <span class="pill">
+                <span class="icon icon-forest" data-icon="globe"></span>
+                Free during beta
+              </span>
+              <h2 class="cta-title">
+                Ready to scout your <span class="text-gold">next opponent?</span>
+              </h2>
+              <p class="cta-sub">Join thousands of players who arrive at the board with a plan.</p>
+              <div class="cta-actions">
+                <a href="#search" class="btn btn-dark btn-lg">
+                  Start Investigating
+                  <span class="icon" data-icon="arrow-right"></span>
+                </a>
+                <a href="#how" class="btn btn-outline btn-lg">See how it works</a>
+              </div>
+            </div>
+            <img
+              src="assets/mascot-study.png"
+              alt=""
+              class="cta-mascot animate-float"
+              loading="lazy"
+              width="600"
+              height="600"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================ FOOTER ============================ -->
+    <footer id="faq" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <img src="assets/logo.png" alt="Chess-Intelligence" class="footer-logo" width="480" height="156" />
+          <p class="footer-blurb">
+            The search engine for chess intelligence. Prepare smarter, play sharper.
+          </p>
+          <div class="footer-wave">
+            <img
+              src="assets/mascot-wave.png"
+              alt="Chess-Intelligence mascot waving goodbye"
+              class="animate-wiggle"
+              loading="lazy"
+              width="150"
+              height="150"
+            />
+            <p>Thanks for stopping by — good luck at the board!</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">Player Search</a></li>
+            <li><a href="#">Position Search</a></li>
+            <li><a href="#">Opening Explorer</a></li>
+            <li><a href="#">PGN Download</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>© <span id="year"></span> Chess-Intelligence. All rights reserved.</p>
+          <div class="socials">
+            <a href="#" aria-label="Twitter"><span class="icon" data-icon="twitter"></span></a>
+            <a href="#" aria-label="GitHub"><span class="icon" data-icon="github"></span></a>
+            <a href="#" aria-label="LinkedIn"><span class="icon" data-icon="linkedin"></span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
